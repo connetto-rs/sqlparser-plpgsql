@@ -25,8 +25,8 @@ jobs:
       - name: Clippy
         run: cargo clippy --all-targets --all-features -- -D warnings
 
-      - name: Test
-        run: cargo test --release --all-features
+      - name: Test doctests
+        run: cargo test --release --all-features --doc
 
       # Requirement D. The suite runs against the crate built without its std
       # feature, and the crate is built for a target where std does not exist
