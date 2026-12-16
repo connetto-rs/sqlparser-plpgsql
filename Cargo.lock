@@ -722,8 +722,17 @@ dependencies = [
  "criterion",
  "proptest",
  "sqlparser",
+ "sqlparser-walk",
  "sqlstate",
  "thiserror",
+]
+
+[[package]]
+name = "sqlparser-walk"
+version = "0.1.0"
+source = "git+https://github.com/connetto-rs/sqlparser-walk?branch=main#29424188e8bebc2a510acd5919fdbbd725ac428b"
+dependencies = [
+ "sqlparser",
 ]
 
 [[package]]
