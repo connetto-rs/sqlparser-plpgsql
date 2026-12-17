@@ -14,8 +14,8 @@ use core::{borrow::Borrow, ops::ControlFlow, slice};
 
 use sqlparser::ast::{
     CaseWhen, Expr, FunctionArg, FunctionArgExpr, FunctionArguments, Ident, ObjectName,
-    ObjectNamePart, Select, SelectItem, SelectItemQualifiedWildcardKind, Spanned, VisitMut,
-    VisitorMut, helpers::attached_token::AttachedToken,
+    ObjectNamePart, Select, SelectItem, SelectItemQualifiedWildcardKind, Spanned, VisitorMut,
+    helpers::attached_token::AttachedToken,
 };
 
 use crate::{
@@ -382,7 +382,7 @@ impl Fold {
         state: &State,
     ) -> Result<Expr, NotFolded<'block>> {
         let mut reads = Reads { fold: self, state };
-        match expression.visit(&mut reads) {
+        match sqlparser_walk::walk_mut(&mut expression, &mut reads) {
             ControlFlow::Continue(()) => Ok(expression),
             ControlFlow::Break(read) => Err(NotFolded::Read {
                 statement: node,

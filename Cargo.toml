@@ -11,13 +11,14 @@ documentation = "https://docs.rs/sqlparser-plpgsql"
 
 [dependencies]
 sqlparser = { git = "https://github.com/apache/datafusion-sqlparser-rs", branch = "main", default-features = false }
+sqlparser-walk = { git = "https://github.com/connetto-rs/sqlparser-walk", branch = "main", optional = true }
 sqlstate = "0.2"
 thiserror = { version = "2.0", default-features = false }
 
 [features]
 default = ["std"]
 std = ["sqlparser/std", "sqlparser/recursive-protection", "thiserror/std"]
-body-parse = ["sqlparser/visitor"]
+body-parse = ["sqlparser/visitor", "dep:sqlparser-walk"]
 
 [dev-dependencies]
 proptest = "1"
